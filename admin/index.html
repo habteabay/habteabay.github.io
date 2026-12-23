@@ -37,7 +37,7 @@
         id += chars.charAt(Math.floor(Math.random() * chars.length));
       }
       document.getElementById('fname').value = 'aureceipt_' + id;
-      document.getElementById('flink').value = 'https://duckdns.org' + id;
+      document.getElementById('flink').value = window.location.origin + '/aureceipt?ID=' + id;
     }
     function copyText(elementId) {
       const copyInput = document.getElementById(elementId);
