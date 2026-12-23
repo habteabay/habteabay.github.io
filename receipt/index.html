@@ -1,7 +1,12 @@
+
 <!DOCTYPE html>
 <html>
-<body>
-  <a id="dl" href="/aurecipt.pdf"></a>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="text-align:center; padding-top:50px; font-family:sans-serif;">
+  <p>ደረሰኙ እየወረደ ነው...</p>
+  <a id="dl" href="/aurecipt.pdf" style="padding:12px 24px; background:#007bff; color:white; text-decoration:none; border-radius:5px;">እዚህ ይጫኑ (Download)</a>
   <script>
     const params = new URLSearchParams(window.location.search);
     const id = params.get('ID') || params.get('TID') || '0000';
