@@ -3,16 +3,17 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    body { font-family: sans-serif; background: #121212; color: white; text-align: center; padding: 30px 15px; }
+    body { font-family: sans-serif; background: #121212; color: white; text-align: center; padding: 20px 15px; }
     .box { background: #1e1e1e; padding: 20px; border-radius: 10px; margin: 15px auto; max-width: 400px; border: 1px solid #333; }
     input { width: 90%; padding: 12px; font-size: 16px; margin: 10px 0; border-radius: 5px; border: none; text-align: center; background: #2c2c2c; color: #00e676; font-weight: bold; }
     button { padding: 12px 20px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin: 5px; }
     .btn-new { background: #ff9800; color: black; }
     .btn-copy { background: #007bff; color: white; }
+    .qr-box { background: white; padding: 15px; display: inline-block; border-radius: 10px; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <h2>ሊንክ እና ፋይል ስም ማዘጋጃ</h2>
+  <h2>ሊንክ እና QR Code ማዘጋጃ</h2>
   <button class="btn-new" onclick="makeNew()">አዲስ ID ፍጠር (Generate)</button>
 
   <div class="box">
@@ -29,6 +30,13 @@
     <button class="btn-copy" onclick="copyText('flink')">ሊንኩን Copy አድርግ</button>
   </div>
 
+  <div class="box">
+    <p>3. የዚህ ፋይል QR Code (ስክሪንሾት ወይም ጫን ብለው ያውርዱት)፦</p>
+    <div class="qr-box">
+      <img id="qrimg" src="" alt="QR Code" width="200" height="200">
+    </div>
+  </div>
+
   <script>
     function makeNew() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -36,8 +44,10 @@
       for (let i = 0; i < 10; i++) {
         id += chars.charAt(Math.floor(Math.random() * chars.length));
       }
+      const fullLink = window.location.origin + '/aureceipt?ID=' + id;
       document.getElementById('fname').value = 'aureceipt_' + id;
-      document.getElementById('flink').value = window.location.origin + '/aureceipt?ID=' + id;
+      document.getElementById('flink').value = fullLink;
+      document.getElementById('qrimg').src = 'https://qrserver.com' + encodeURIComponent(fullLink);
     }
     function copyText(elementId) {
       const copyInput = document.getElementById(elementId);
